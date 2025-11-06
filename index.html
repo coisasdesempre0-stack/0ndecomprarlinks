@@ -1,0 +1,428 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>0ndecomprar.com - As melhores ofertas para você!</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+    <style>
+        @font-face {
+            font-family: 'NotoSansHans-Bold';
+            src: url('https://assets-persist.lovart.ai/agent-static-assets/NotoSansHans-Bold.otf') format('opentype');
+        }
+
+        @font-face {
+            font-family: 'NotoSansHans-Regular';
+            src: url('https://assets-persist.lovart.ai/agent-static-assets/NotoSansHans-Regular.otf') format('opentype');
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 1080px;
+            background: linear-gradient(135deg, #FFF5F0 0%, #FFFFFF 100%);
+            font-family: 'NotoSansHans-Regular', sans-serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Background decorative elements */
+        .background-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 1080px;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .pattern-icon {
+            position: absolute;
+            opacity: 0.08;
+            color: #FF6B35;
+            font-size: 120px;
+            font-weight: 300;
+        }
+
+        .pattern-icon:nth-child(1) {
+            top: 5%;
+            left: 5%;
+            font-size: 100px;
+        }
+
+        .pattern-icon:nth-child(2) {
+            top: 15%;
+            right: 8%;
+            font-size: 80px;
+            color: #FFB84D;
+        }
+
+        .pattern-icon:nth-child(3) {
+            top: 40%;
+            left: 3%;
+            font-size: 90px;
+            color: #E4405F;
+        }
+
+        .pattern-icon:nth-child(4) {
+            bottom: 20%;
+            right: 5%;
+            font-size: 110px;
+            color: #25D366;
+        }
+
+        .pattern-icon:nth-child(5) {
+            bottom: 5%;
+            left: 10%;
+            font-size: 95px;
+            color: #0088CC;
+        }
+
+        /* Container */
+        .container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Header Section */
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 30px 20px;
+        }
+
+        .profile-image {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            margin: 0 auto 25px;
+            box-shadow: 0 10px 40px rgba(238, 77, 45, 0.15);
+            border: 4px solid #FFFFFF;
+            overflow: hidden;
+            background: #FFFFFF;
+        }
+
+        .profile-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .title {
+            font-family: 'NotoSansHans-Bold', sans-serif;
+            font-size: 36px;
+            color: #232F3E;
+            margin-bottom: 12px;
+            font-weight: bold;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: #FF6B35;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+
+        /* Buttons Section */
+        .buttons-container {
+            width: 100%;
+            max-width: 500px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+
+        .button-group {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .button-group-title {
+            font-family: 'NotoSansHans-Bold', sans-serif;
+            font-size: 14px;
+            color: #666666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            padding-left: 10px;
+            font-weight: bold;
+        }
+
+        .button-group:first-child .button-group-title {
+            margin-top: 0;
+        }
+
+        .link-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px 30px;
+            border-radius: 16px;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            gap: 12px;
+            font-family: 'NotoSansHans-Bold', sans-serif;
+            min-height: 56px;
+        }
+
+        .link-button i {
+            font-size: 24px;
+        }
+
+        .link-button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+        }
+
+        .link-button:active {
+            transform: translateY(-2px);
+        }
+
+        /* Button Colors */
+        .btn-shopee {
+            background-color: #EE4D2D;
+            color: #FFFFFF;
+        }
+
+        .btn-shopee:hover {
+            background-color: #D63D1F;
+        }
+
+        .btn-mercado {
+            background-color: #FFE600;
+            color: #000000;
+        }
+
+        .btn-mercado:hover {
+            background-color: #FFD700;
+        }
+
+        .btn-amazon {
+            background-color: #232F3E;
+            color: #FFFFFF;
+        }
+
+        .btn-amazon:hover {
+            background-color: #131A22;
+        }
+
+        .btn-facebook {
+            background-color: #1877F2;
+            color: #FFFFFF;
+        }
+
+        .btn-facebook:hover {
+            background-color: #0A66C2;
+        }
+
+        .btn-instagram {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%);
+            color: #FFFFFF;
+        }
+
+        .btn-instagram:hover {
+            filter: brightness(0.9);
+        }
+
+        .btn-telegram {
+            background-color: #0088CC;
+            color: #FFFFFF;
+        }
+
+        .btn-telegram:hover {
+            background-color: #0077B5;
+        }
+
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: #FFFFFF;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #20BA5A;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: #999999;
+            font-size: 16px;
+            margin-top: 30px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            body {
+                width: 100%;
+            }
+
+            .background-pattern {
+                width: 100%;
+            }
+
+            .title {
+                font-size: 28px;
+            }
+
+            .subtitle {
+                font-size: 16px;
+            }
+
+            .link-button {
+                font-size: 16px;
+                padding: 16px 24px;
+            }
+
+            .link-button i {
+                font-size: 22px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 30px 15px;
+            }
+
+            .header {
+                margin-bottom: 30px;
+                padding: 20px 15px;
+            }
+
+            .profile-image {
+                width: 120px;
+                height: 120px;
+                margin-bottom: 20px;
+            }
+
+            .title {
+                font-size: 24px;
+                margin-bottom: 10px;
+            }
+
+            .subtitle {
+                font-size: 14px;
+            }
+
+            .buttons-container {
+                max-width: 100%;
+                gap: 12px;
+            }
+
+            .link-button {
+                font-size: 15px;
+                padding: 14px 20px;
+                min-height: 50px;
+            }
+
+            .link-button i {
+                font-size: 20px;
+            }
+
+            .button-group-title {
+                font-size: 12px;
+            }
+
+            .footer {
+                font-size: 14px;
+                padding: 20px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Pattern -->
+    <div class="background-pattern">
+        <div class="pattern-icon"><i class="ri-shopping-bag-line"></i></div>
+        <div class="pattern-icon"><i class="ri-price-tag-line"></i></div>
+        <div class="pattern-icon"><i class="ri-percent-line"></i></div>
+        <div class="pattern-icon"><i class="ri-shopping-cart-line"></i></div>
+        <div class="pattern-icon"><i class="ri-map-pin-line"></i></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header Section -->
+        <div class="header">
+            <div class="profile-image">
+                <img src="https://a.lovart.ai/artifacts/user/7Lly5YfIVhKqP3Wl.png" alt="0ndecomprar.com">
+            </div>
+            <h1 class="title">0ndecomprar.com</h1>
+            <p class="subtitle">As melhores ofertas para você!</p>
+        </div>
+
+        <!-- Buttons Section -->
+        <div class="buttons-container">
+            <!-- Shopping Platforms Group -->
+            <div class="button-group">
+                <div class="button-group-title">Plataformas de Compra</div>
+                
+                <a href="https://collshp.com/0ndecomprar_" target="_blank" rel="noopener noreferrer" class="link-button btn-shopee">
+                    <i class="ri-shopping-bag-fill"></i>
+                    Shopee
+                </a>
+
+                <a href="https://www.mercadolivre.com.br/social/alvesdasilvaflviohenrique" target="_blank" rel="noopener noreferrer" class="link-button btn-mercado">
+                    <i class="ri-handshake-line"></i>
+                    Mercado Livre
+                </a>
+
+                <a href="https://amzn.to/4nHaOkA" target="_blank" rel="noopener noreferrer" class="link-button btn-amazon">
+                    <i class="ri-amazon-fill"></i>
+                    Amazon
+                </a>
+            </div>
+
+            <!-- Social & Community Group -->
+            <div class="button-group">
+                <div class="button-group-title">Redes Sociais</div>
+                
+                <a href="https://www.facebook.com/share/1A8gXfJuHZ/" target="_blank" rel="noopener noreferrer" class="link-button btn-facebook">
+                    <i class="ri-facebook-fill"></i>
+                    Facebook
+                </a>
+
+                <a href="https://ig.me/j/AbZmLzMBZ4AElPbR/" target="_blank" rel="noopener noreferrer" class="link-button btn-instagram">
+                    <i class="ri-instagram-fill"></i>
+                    Instagram
+                </a>
+
+                <a href="https://t.me/Ondecomprarpontocom" target="_blank" rel="noopener noreferrer" class="link-button btn-telegram">
+                    <i class="ri-telegram-fill"></i>
+                    Telegram
+                </a>
+
+                <a href="https://chat.whatsapp.com/IivgpB623nO83UCLTwE3i7" target="_blank" rel="noopener noreferrer" class="link-button btn-whatsapp">
+                    <i class="ri-whatsapp-fill"></i>
+                    WhatsApp
+                </a>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>Clique nos links acima para acessar</p>
+        </div>
+    </div>
+</body>
+</html>
